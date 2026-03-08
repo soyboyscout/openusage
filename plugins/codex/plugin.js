@@ -1,6 +1,6 @@
 (function () {
   const AUTH_FILE = "auth.json"
-  const CONFIG_AUTH_PATHS = ["~/.config/codex", "~/.codex"]
+  const CONFIG_AUTH_PATHS = ["~/.codex", "~/.config/codex"]
   const KEYCHAIN_SERVICE = "Codex Auth"
   const CLIENT_ID = "app_EMoamEEZ73f0CkXaXp7hrann"
   const REFRESH_URL = "https://auth.openai.com/oauth/token"

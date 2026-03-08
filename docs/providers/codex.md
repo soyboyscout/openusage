@@ -76,11 +76,13 @@ For `keyring`/`auto`, Codex may not keep `auth.json` on disk. If keyring save su
 OpenUsage Codex plugin auth lookup order:
 
 1. `CODEX_HOME/auth.json` (when `CODEX_HOME` is set)
-2. `~/.config/codex/auth.json`
-3. `~/.codex/auth.json`
+2. `~/.codex/auth.json`
+3. `~/.config/codex/auth.json`
 4. macOS keychain service `Codex Auth` (fallback)
 
 Keychain fallback is available on macOS only.
+
+When `CODEX_HOME` is not set, OpenUsage prefers `~/.codex/auth.json` because that is Codex CLI's documented default state location. `~/.config/codex/auth.json` remains a compatibility fallback.
 
 Expected auth payload shape (file or keychain JSON value):
 

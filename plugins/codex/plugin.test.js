@@ -53,18 +53,19 @@ describe("codex plugin", () => {
     plugin.probe(ctx)
   })
 
-  it("uses ~/.config/codex/auth.json before ~/.codex/auth.json when env is not set", async () => {
+  it("prefers ~/.codex/auth.json over ~/.config/codex/auth.json when env is not set", async () => {
     const ctx = makeCtx()
     ctx.host.fs.writeText("~/.config/codex/auth.json", JSON.stringify({
-      tokens: { access_token: "config-token" },
-      last_refresh: new Date().toISOString(),
+      tokens: { access_token: "config-token", refresh_token: "stale-refresh" },
+      last_refresh: "2000-01-01T00:00:00.000Z",
     }))
     ctx.host.fs.writeText("~/.codex/auth.json", JSON.stringify({
       tokens: { access_token: "legacy-token" },
       last_refresh: new Date().toISOString(),
     }))
     ctx.host.http.request.mockImplementation((opts) => {
-      expect(opts.headers.Authorization).toBe("Bearer config-token")
+      expect(String(opts.url)).not.toContain("oauth/token")
+      expect(opts.headers.Authorization).toBe("Bearer legacy-token")
       return { status: 200, headers: {}, bodyText: JSON.stringify({}) }
     })
 
